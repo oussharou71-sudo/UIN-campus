@@ -1,0 +1,12 @@
+add_executable(uin-campus main.cpp)
+target_link_libraries(uin-campus PRIVATE uin::core uincampus_options)
+install(TARGETS uin-campus RUNTIME DESTINATION bin)
+
+add_executable(uin-campus-statistiques tp3_statistiques.cpp)
+target_link_libraries(uin-campus-statistiques PRIVATE uin::core uincampus_options)
+
+add_executable(uin-campus-carnet carnet_notes.cpp)
+target_link_libraries(uin-campus-carnet PRIVATE uin::core uincampus_options)
+
+add_executable(uin-campus-tp5 tp5_tableau_dynamique.cpp)
+target_link_libraries(uin-campus-tp5 PRIVATE uincampus_options)
