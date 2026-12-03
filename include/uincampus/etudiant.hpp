@@ -4,26 +4,31 @@
 #include "uincampus/regles.hpp"
 #include "uincampus/ue.hpp"
 
+#include <initializer_list>
 #include <string>
-#include <utility>
 #include <vector>
 
 namespace uin {
 
-struct ResultatUE {
-    ResultatUE(UE unite, Note resultat) : ue{std::move(unite)}, note{resultat} {}
+struct Identite {
+    std::string matricule;
+    std::string nom;
+    std::string prenom;
+};
 
+struct ResultatUE {
     UE ue;
     Note note;
 };
 
 class Etudiant {
   public:
-    Etudiant(std::string matricule, std::string nom, std::string prenom);
+    explicit Etudiant(Identite identite);
+    Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats);
 
-    [[nodiscard]] const std::string& matricule() const { return matricule_; }
-    [[nodiscard]] const std::string& nom() const { return nom_; }
-    [[nodiscard]] const std::string& prenom() const { return prenom_; }
+    [[nodiscard]] const std::string& matricule() const { return identite_.matricule; }
+    [[nodiscard]] const std::string& nom() const { return identite_.nom; }
+    [[nodiscard]] const std::string& prenom() const { return identite_.prenom; }
     [[nodiscard]] std::string nomComplet() const;
 
     void enregistrerResultat(const UE& ue, Note note);
@@ -36,9 +41,7 @@ class Etudiant {
     [[nodiscard]] Mention mention() const;
 
   private:
-    std::string matricule_;
-    std::string nom_;
-    std::string prenom_;
+    Identite identite_;
     std::vector<ResultatUE> resultats_;
 };
 

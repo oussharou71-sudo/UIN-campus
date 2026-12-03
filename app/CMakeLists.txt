@@ -13,3 +13,6 @@ target_link_libraries(uin-campus-tp5 PRIVATE uincampus_options)
 
 add_executable(uin-campus-tp7 tp7_carte.cpp)
 target_link_libraries(uin-campus-tp7 PRIVATE uin::core uincampus_options)
+
+add_executable(uin-campus-tp8 tp8_cycle_vie.cpp)
+target_link_libraries(uin-campus-tp8 PRIVATE uincampus_options)
