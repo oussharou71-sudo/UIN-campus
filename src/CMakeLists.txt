@@ -9,6 +9,10 @@ add_library(uincampus_core
     regles.cpp
     saisie.cpp
     calculs.cpp
+    note.cpp
+    ue.cpp
+    etudiant.cpp
+    carte_campus.cpp
 )
 add_library(uin::core ALIAS uincampus_core)
 

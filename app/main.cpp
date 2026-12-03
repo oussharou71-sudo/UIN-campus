@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <cstdlib>
+#include <exception>
 #include <format>
 #include <print>
 #include <span>
@@ -41,9 +42,38 @@ void afficherAide()
     return Suite::Continuer;
 }
 
-void afficherLigne(std::string_view libelle, std::string_view valeur)
+void afficherReleve(const uin::Etudiant& etudiant)
 {
-    std::println("{:<24}{:>20}", libelle, valeur);
+    std::println("\n{:=<72}", "");
+    std::println("Relevé de notes — {} ({})", etudiant.nomComplet(), etudiant.matricule());
+    std::println("{:=<72}", "");
+    std::println("{:<8} {:<30} {:>5} {:>8} {:>6} {}", "Code", "Intitulé", "Coef", "Crédits", "Note",
+                 "Statut");
+    std::println("{:-<72}", "");
+
+    for (const auto& [ue, note] : etudiant.resultats()) {
+        std::println("{:<8} {:<30} {:>5} {:>8} {:>6.2f} {}", ue.code(), ue.intitule(),
+                     ue.coefficient(), ue.credits(), note.valeur(),
+                     note.estValidante() ? "Validée" : "Non validée");
+    }
+
+    std::println("{:-<72}", "");
+    if (etudiant.aDesResultats()) {
+        std::println("Moyenne : {:.2f}   Crédits : {} / {}   Mention : {}",
+                     uin::arrondir(etudiant.moyenne()), etudiant.creditsObtenus(),
+                     etudiant.creditsInscrits(), uin::libelle(etudiant.mention()));
+    }
+}
+
+[[nodiscard]] uin::UE saisirUE(int numero)
+{
+    std::println("\nUE {}", numero);
+    return uin::UE{
+        uin::lireTexteNonVide(" Code : "),
+        uin::lireTexteNonVide(" Intitulé : "),
+        uin::lireEntier(" Crédits (1 à 30) : ", 1, 30),
+        static_cast<double>(uin::lireEntier(" Coefficient (1 à 10) : ", 1, 10)),
+    };
 }
 
 } // namespace
@@ -59,35 +89,23 @@ int main(int argc, char* argv[])
         break;
     }
 
-    std::println("UIN-Campus {} — Relevé d'un étudiant\n", uin::version());
+    try {
+        std::println("UIN-Campus {} — Relevé d'un étudiant\n", uin::version());
+        const std::string matricule = uin::lireTexteNonVide("Matricule : ");
+        const std::string nom = uin::lireTexteNonVide("Nom : ");
+        const std::string prenom = uin::lireTexteNonVide("Prénom : ");
+        uin::Etudiant etudiant{matricule, nom, prenom};
 
-    const std::string nom = uin::lireTexte("Nom de l'étudiant : ");
-    const int nbUE = uin::lireEntier("Nombre d'UE (1 à 30) : ", 1, 30);
+        const int nbUE = uin::lireEntier("Nombre d'UE (1 à 30) : ", 1, 30);
+        for (int i{1}; i <= nbUE; ++i) {
+            const uin::UE ue = saisirUE(i);
+            etudiant.enregistrerResultat(ue, uin::Note{uin::lireNote(" Note : ")});
+        }
 
-    std::vector<double> notes;
-    std::vector<double> coefficients;
-    notes.reserve(static_cast<std::size_t>(nbUE));
-    coefficients.reserve(static_cast<std::size_t>(nbUE));
-    for (int i{1}; i <= nbUE; ++i) {
-        notes.push_back(uin::lireNote(std::format("   Note de l'UE {} : ", i)));
-        const int coefficient =
-            uin::lireEntier(std::format("   Coefficient de l'UE {} : ", i), 1, 10);
-        coefficients.push_back(static_cast<double>(coefficient));
+        afficherReleve(etudiant);
+    } catch (const std::exception& erreur) {
+        std::println(stderr, "Erreur : {}", erreur.what());
+        return EXIT_FAILURE;
     }
-
-    const double moyenneGenerale = uin::arrondir(uin::moyenne(notes, coefficients));
-    const auto [minimum, maximum, moyenneSimple, ecartType] = uin::calculerStatistiques(notes);
-    const int validees = uin::compterValidees(notes);
-
-    std::println("\n{:‐<44}", "");
-    afficherLigne("Étudiant", nom);
-    afficherLigne("Moyenne pondérée", std::format("{:.2f}", moyenneGenerale));
-    afficherLigne("Moyenne simple", std::format("{:.2f}", moyenneSimple));
-    afficherLigne("Note min / max", std::format("{:.2f} / {:.2f}", minimum, maximum));
-    afficherLigne("Écart-type", std::format("{:.2f}", ecartType));
-    afficherLigne("UE validées", std::format("{} / {}", validees, nbUE));
-    afficherLigne("Mention", uin::libelle(uin::mentionPour(moyenneGenerale)));
-    std::println("{:‐<44}", "");
-
     return EXIT_SUCCESS;
 }

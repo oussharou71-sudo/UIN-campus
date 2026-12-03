@@ -10,3 +10,6 @@ target_link_libraries(uin-campus-carnet PRIVATE uin::core uincampus_options)
 
 add_executable(uin-campus-tp5 tp5_tableau_dynamique.cpp)
 target_link_libraries(uin-campus-tp5 PRIVATE uincampus_options)
+
+add_executable(uin-campus-tp7 tp7_carte.cpp)
+target_link_libraries(uin-campus-tp7 PRIVATE uin::core uincampus_options)

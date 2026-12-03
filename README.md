@@ -1,6 +1,6 @@
 # UIN-Campus
 
-Projet C++23 du cours de programmation orientée objet. Il contient le fil rouge UIN-Campus et les TP 3 (statistiques), 4 (carnet de notes), 5 (tableau dynamique) et 6 (modularité).
+Projet C++23 du cours de programmation orientée objet. Il contient le fil rouge UIN-Campus et les TP 3 à 7 : statistiques, carnet de notes, tableau dynamique, modularité et carte de campus.
 
 ## Prérequis
 
@@ -22,6 +22,7 @@ cmake --build --preset debug
 ./build/debug/app/uin-campus-statistiques
 ./build/debug/app/uin-campus-carnet
 ./build/debug/app/uin-campus-tp5
+./build/debug/app/uin-campus-tp7
 ./build/debug/app/uin-campus --version
 ./build/debug/app/uin-campus --aide
 ```
