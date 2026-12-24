@@ -1,6 +1,6 @@
 # UIN-Campus
 
-Projet C++23 du cours de programmation orientée objet. Il contient le fil rouge UIN-Campus et les TP 3 à 11, jusqu’à la surcharge des opérateurs.
+Projet C++23 du cours de programmation orientée objet. Il contient le fil rouge UIN-Campus et les TP 3 à 12, jusqu’à l’héritage.
 
 ## Prérequis
 
@@ -28,6 +28,8 @@ cmake --build --preset debug
 ./build/debug/app/uin-campus-tp10
 ./build/debug/app/uin-campus-tp10-verifications
 ./build/debug/app/uin-campus-tp11
+./build/debug/app/uin-campus-tp12
+./build/debug/app/uin-campus-tp12-verifications
 ./build/debug/app/uin-campus --version
 ./build/debug/app/uin-campus --aide
 ```
@@ -62,6 +64,12 @@ Le programme principal propose une attribution automatique du matricule lorsque 
 Le programme `uin-campus-tp11` vérifie les opérations sur les matrices, affiche les moyennes pondérées de quatre étudiants et vérifie les comparaisons, les formateurs et les littéraux de notes. La matrice est stockée dans un vecteur aplati. Les dimensions incompatibles déclenchent une exception.
 
 Les relevés affichent désormais le meilleur résultat. Les types `Note` et `Matricule` se comparent et s’affichent directement avec les flux et `std::format`. `Mention` dispose aussi d’un formateur. Les littéraux `14.5_note` et `16_note` sont disponibles après `using namespace uin::litteraux;`.
+
+## TP12 et fil rouge
+
+Le TP12 compare le diamant classique, l’héritage virtuel et un contrat de monitorat facultatif par composition. Le programme principal utilise la base `Personne` pour les étudiants, enseignants et administratifs.
+
+Le classement affiche le titre de l’enseignant. Le visa passe par une référence à `Personne` et affiche le nom sans titre. Cette différence illustre la résolution statique des méthodes dans ce chapitre.
 
 ## Formatage et analyse
 

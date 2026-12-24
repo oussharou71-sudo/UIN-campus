@@ -28,3 +28,9 @@ target_link_libraries(uin-campus-tp10-verifications PRIVATE uin::core uincampus_
 
 add_executable(uin-campus-tp11 tp11_matrice.cpp ../tp11/matrice.cpp)
 target_link_libraries(uin-campus-tp11 PRIVATE uin::core uincampus_options)
+
+add_executable(uin-campus-tp12 tp12_heritage.cpp)
+target_link_libraries(uin-campus-tp12 PRIVATE uincampus_options)
+
+add_executable(uin-campus-tp12-verifications tp12_verifications.cpp)
+target_link_libraries(uin-campus-tp12-verifications PRIVATE uin::core uincampus_options)

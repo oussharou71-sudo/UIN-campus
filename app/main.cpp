@@ -44,7 +44,25 @@ void afficherAide()
     return Suite::Continuer;
 }
 
-void afficherReleve(const uin::Etudiant& etudiant)
+[[nodiscard]] uin::EtatCivil saisirEtatCivil()
+{
+    return {.nom = uin::lireTexteNonVide(" Nom : "), .prenom = uin::lireTexteNonVide(" Prénom : ")};
+}
+
+[[nodiscard]] uin::Grade saisirGrade()
+{
+    std::println(" 1. Assistant  2. Maître-assistant  3. Maître de conférences  4. Professeur");
+    return static_cast<uin::Grade>(uin::lireEntier(" Grade (1 à 4) : ", 1, 4) - 1);
+}
+
+void afficherSignataire(std::string_view role, const uin::Personne& personne)
+{
+    // L'appel passe par le type statique Personne.
+    std::println("{:<26}{}", role, personne.nomComplet());
+}
+
+void afficherReleve(const uin::Etudiant& etudiant, const uin::Enseignant& responsable,
+                    const uin::Administratif& agent)
 {
     std::println("\n{:=<72}", "");
     std::println("Relevé de notes — {} ({})", etudiant.nomComplet(), etudiant.matricule());
@@ -67,12 +85,16 @@ void afficherReleve(const uin::Etudiant& etudiant)
         const auto& meilleur = etudiant.meilleurResultat();
         std::println("Meilleur résultat : {} ({:.2f})", meilleur.ue.code(), meilleur.note);
     }
+    std::println("{:-<72}", "");
+    afficherSignataire("Visa du responsable :", responsable);
+    afficherSignataire("Établi par :", agent);
 }
 
-void afficherClassement(const uin::Promotion& promotion)
+void afficherClassement(const uin::Promotion& promotion, const uin::Enseignant& responsable)
 {
     std::println("\n{:=<64}", "");
     std::println("Classement — {} ({} étudiant(s))", promotion.nom(), promotion.effectif());
+    std::println("Responsable : {} ({})", responsable.nomComplet(), responsable.grade());
     std::println("{:=<64}", "");
     for (const auto& [rang, etudiant] : promotion.classement()) {
         std::println("{:>3}. {:<32} {:>6.2f} {}", rang, etudiant->nomComplet(),
@@ -128,6 +150,14 @@ int main(int argc, char* argv[])
     try {
         std::println("UIN-Campus {} — Saisie d'une promotion\n", uin::version());
         uin::Promotion promotion{uin::lireTexteNonVide("Nom de la promotion : ")};
+        std::println("\nResponsable pédagogique");
+        uin::EtatCivil etatCivilResponsable = saisirEtatCivil();
+        const uin::Grade grade = saisirGrade();
+        const uin::Enseignant responsable{std::move(etatCivilResponsable), grade,
+                                          uin::lireTexteNonVide(" Spécialité : ")};
+        std::println("\nAgent de scolarité");
+        const uin::Administratif agent{saisirEtatCivil(), "Scolarité",
+                                       uin::lireTexteNonVide(" Fonction : ")};
         const int nbUE = uin::lireEntier("Nombre d'UE du semestre (1 à 30) : ", 1, 30);
         std::vector<uin::UE> ues;
         ues.reserve(static_cast<std::size_t>(nbUE));
@@ -156,9 +186,9 @@ int main(int argc, char* argv[])
             }
         }
         for (const uin::Etudiant& etudiant : promotion.etudiants()) {
-            afficherReleve(etudiant);
+            afficherReleve(etudiant, responsable, agent);
         }
-        afficherClassement(promotion);
+        afficherClassement(promotion, responsable);
     } catch (const std::exception& erreur) {
         std::println(stderr, "Erreur : {}", erreur.what());
         return EXIT_FAILURE;
