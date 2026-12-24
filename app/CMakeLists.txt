@@ -34,3 +34,9 @@ target_link_libraries(uin-campus-tp12 PRIVATE uincampus_options)
 
 add_executable(uin-campus-tp12-verifications tp12_verifications.cpp)
 target_link_libraries(uin-campus-tp12-verifications PRIVATE uin::core uincampus_options)
+
+add_executable(uin-campus-tp13 tp13_notifications.cpp ../tp13/notificateur.cpp)
+target_link_libraries(uin-campus-tp13 PRIVATE uincampus_options)
+
+add_executable(uin-campus-tp13-verifications tp13_verifications.cpp ../tp13/notificateur.cpp)
+target_link_libraries(uin-campus-tp13-verifications PRIVATE uin::core uincampus_options)

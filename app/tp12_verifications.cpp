@@ -46,7 +46,7 @@ int main()
         uin::Enseignant enseignant{civil, grade, "Informatique"};
         verifier(enseignant.nomComplet() == nom);
         const uin::Personne& personne = enseignant;
-        verifier(personne.nomComplet() == "Ibrahim Garba");
+        verifier(personne.nomComplet() == nom && personne.statut() == "Enseignant");
         enseignant.attribuerUE("INF201");
         enseignant.attribuerUE("INF201");
         verifier(enseignant.assure("INF201") && enseignant.uesAssurees().size() == 1);

@@ -1,6 +1,6 @@
 # UIN-Campus
 
-Projet C++23 du cours de programmation orientée objet. Il contient le fil rouge UIN-Campus et les TP 3 à 12, jusqu’à l’héritage.
+Projet C++23 du cours de programmation orientée objet. Il contient le fil rouge UIN-Campus et les TP 3 à 13, jusqu’au polymorphisme dynamique.
 
 ## Prérequis
 
@@ -30,6 +30,8 @@ cmake --build --preset debug
 ./build/debug/app/uin-campus-tp11
 ./build/debug/app/uin-campus-tp12
 ./build/debug/app/uin-campus-tp12-verifications
+./build/debug/app/uin-campus-tp13
+./build/debug/app/uin-campus-tp13-verifications
 ./build/debug/app/uin-campus --version
 ./build/debug/app/uin-campus --aide
 ```
@@ -69,7 +71,15 @@ Les relevés affichent désormais le meilleur résultat. Les types `Note` et `Ma
 
 Le TP12 compare le diamant classique, l’héritage virtuel et un contrat de monitorat facultatif par composition. Le programme principal utilise la base `Personne` pour les étudiants, enseignants et administratifs.
 
-Le classement affiche le titre de l’enseignant. Le visa passe par une référence à `Personne` et affiche le nom sans titre. Cette différence illustre la résolution statique des méthodes dans ce chapitre.
+Le chapitre 12 illustre la résolution statique des méthodes. Depuis le chapitre 13, `nomComplet()` est virtuelle et les visas affichent aussi le titre de l’enseignant.
+
+## TP13 et fil rouge
+
+Le TP13 simule les notifications par SMS et courriel. La méthode `envoyer` valide les données avant la transmission et compte uniquement les envois réussis. L’interface d’accusé de réception est disponible pour le courriel.
+
+La méthode `envoyer` reste non virtuelle pour garantir la validation et le comptage. Un nouveau canal fournit la validation et la transmission par ses méthodes virtuelles privées. Le `dynamic_cast` vérifie la présence de la capacité facultative d’accusé de réception. `get()` fournit un pointeur observateur sans transférer la propriété du `unique_ptr`.
+
+Le programme principal affiche un annuaire polymorphe et propose trois modes d’évaluation pour chaque UE. Le contrôle continu et l’examen sont pondérés selon le pourcentage choisi. La moyenne des devoirs et l’examen seul sont aussi disponibles.
 
 ## Formatage et analyse
 

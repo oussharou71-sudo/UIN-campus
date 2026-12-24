@@ -12,13 +12,14 @@ struct EtatCivil {
 
 class Personne {
   public:
+    virtual ~Personne() = default;
     [[nodiscard]] const std::string& nom() const { return etatCivil_.nom; }
     [[nodiscard]] const std::string& prenom() const { return etatCivil_.prenom; }
-    [[nodiscard]] std::string nomComplet() const;
+    [[nodiscard]] virtual std::string nomComplet() const;
+    [[nodiscard]] virtual std::string_view statut() const = 0;
 
   protected:
     explicit Personne(EtatCivil etatCivil);
-    ~Personne() = default;
     Personne(const Personne&) = default;
     Personne& operator=(const Personne&) = default;
     Personne(Personne&&) noexcept = default;

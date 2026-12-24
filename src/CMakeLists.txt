@@ -14,6 +14,7 @@ add_library(uincampus_core
     etudiant.cpp
     personne.cpp
     enseignant.cpp
+    evaluation.cpp
     administratif.cpp
     matricule.cpp
     promotion.cpp
