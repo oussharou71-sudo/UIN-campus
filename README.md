@@ -1,6 +1,6 @@
 # UIN-Campus
 
-Projet C++23 du cours de programmation orientée objet. Il contient le fil rouge UIN-Campus et les TP 3 à 8 : statistiques, carnet de notes, tableau dynamique, modularité, carte de campus et cycle de vie.
+Projet C++23 du cours de programmation orientée objet. Il contient le fil rouge UIN-Campus et les TP 3 à 9 : statistiques, carnet de notes, tableau dynamique, modularité, carte de campus, cycle de vie, copie et déplacement.
 
 ## Prérequis
 
@@ -24,6 +24,7 @@ cmake --build --preset debug
 ./build/debug/app/uin-campus-tp5
 ./build/debug/app/uin-campus-tp7
 ./build/debug/app/uin-campus-tp8
+./build/debug/app/uin-campus-tp9
 ./build/debug/app/uin-campus --version
 ./build/debug/app/uin-campus --aide
 ```
@@ -34,6 +35,18 @@ La configuration `debug` active AddressSanitizer et UndefinedBehaviorSanitizer. 
 cmake --preset release
 cmake --build --preset release
 ```
+
+Le TP9 vérifie les tableaux et la promotion, puis affiche les compteurs de copies et de déplacements. Pour mesurer les quatre variantes sur 1 000 tableaux de 10 000 notes, lancer la version optimisée avec la commande suivante.
+
+```sh
+./build/release/app/uin-campus-tp9 --mesures
+```
+
+Les durées dépendent de la machine et du compilateur. La variante avec `noexcept` permet au vecteur de déplacer les éléments lors des réallocations. Le fil rouge saisit maintenant les UE une fois, puis les notes des étudiants et affiche le classement.
+
+Dans `tp9/`, `tableau_notes.hpp` sépare les affectations par copie et par déplacement. `tableau_notes_swap.hpp` utilise un seul opérateur par valeur et un échange. Les fichiers comptent respectivement 70 et 58 lignes après formatage. La seconde version centralise la libération dans le destructeur du paramètre échangé.
+
+Sur une exécution avec GCC et la bibliothèque standard de cette machine, le `Traceur` avec `noexcept` a produit 0 copie et 6 déplacements pour `push_back` sans réserve. Sans `noexcept`, il a produit 3 copies et 3 déplacements. Avec `emplace_back` et réserve, les deux variantes ont produit 0 copie et 0 déplacement. La stratégie de capacité dépend de la bibliothèque standard.
 
 ## Formatage et analyse
 

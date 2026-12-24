@@ -12,6 +12,7 @@ add_library(uincampus_core
     note.cpp
     ue.cpp
     etudiant.cpp
+    promotion.cpp
     carte_campus.cpp
 )
 add_library(uin::core ALIAS uincampus_core)

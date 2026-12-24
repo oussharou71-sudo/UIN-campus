@@ -16,3 +16,6 @@ target_link_libraries(uin-campus-tp7 PRIVATE uin::core uincampus_options)
 
 add_executable(uin-campus-tp8 tp8_cycle_vie.cpp)
 target_link_libraries(uin-campus-tp8 PRIVATE uincampus_options)
+
+add_executable(uin-campus-tp9 tp9_copie_deplacement.cpp)
+target_link_libraries(uin-campus-tp9 PRIVATE uin::core uincampus_options)

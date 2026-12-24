@@ -6,6 +6,7 @@
 #include <format>
 #include <print>
 #include <span>
+#include <stdexcept>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -66,6 +67,18 @@ void afficherReleve(const uin::Etudiant& etudiant)
     }
 }
 
+void afficherClassement(const uin::Promotion& promotion)
+{
+    std::println("\n{:=<64}", "");
+    std::println("Classement — {} ({} étudiant(s))", promotion.nom(), promotion.effectif());
+    std::println("{:=<64}", "");
+    int rang{1};
+    for (const uin::Etudiant* etudiant : promotion.classement()) {
+        std::println("{:>3}. {:<32} {:>6.2f} {}", rang++, etudiant->nomComplet(),
+                     uin::arrondir(etudiant->moyenne()), uin::libelle(etudiant->mention()));
+    }
+}
+
 [[nodiscard]] uin::UE saisirUE(int numero)
 {
     std::println("\nUE {}", numero);
@@ -94,20 +107,37 @@ int main(int argc, char* argv[])
     }
 
     try {
-        std::println("UIN-Campus {} — Relevé d'un étudiant\n", uin::version());
-        uin::Etudiant etudiant{{
-            .matricule = uin::lireTexteNonVide("Matricule : "),
-            .nom = uin::lireTexteNonVide("Nom : "),
-            .prenom = uin::lireTexteNonVide("Prénom : "),
-        }};
-
-        const int nbUE = uin::lireEntier("Nombre d'UE (1 à 30) : ", 1, 30);
+        std::println("UIN-Campus {} — Saisie d'une promotion\n", uin::version());
+        uin::Promotion promotion{uin::lireTexteNonVide("Nom de la promotion : ")};
+        const int nbUE = uin::lireEntier("Nombre d'UE du semestre (1 à 30) : ", 1, 30);
+        std::vector<uin::UE> ues;
+        ues.reserve(static_cast<std::size_t>(nbUE));
         for (int i{1}; i <= nbUE; ++i) {
-            const uin::UE ue = saisirUE(i);
-            etudiant.enregistrerResultat(ue, uin::Note{uin::lireNote(" Note : ")});
+            ues.push_back(saisirUE(i));
         }
 
-        afficherReleve(etudiant);
+        const int nbEtudiants = uin::lireEntier("\nNombre d'étudiants (1 à 100) : ", 1, 100);
+        for (int i{1}; i <= nbEtudiants; ++i) {
+            std::println("\nÉtudiant {}", i);
+            uin::Etudiant etudiant{{
+                .matricule = uin::lireTexteNonVide(" Matricule : "),
+                .nom = uin::lireTexteNonVide(" Nom : "),
+                .prenom = uin::lireTexteNonVide(" Prénom : "),
+            }};
+            for (const uin::UE& ue : ues) {
+                etudiant.enregistrerResultat(
+                    ue, uin::Note{uin::lireNote(std::format(" Note en {} : ", ue.code()))});
+            }
+            try {
+                promotion.inscrire(std::move(etudiant));
+            } catch (const std::invalid_argument& erreur) {
+                std::println(stderr, "{} — étudiant ignoré", erreur.what());
+            }
+        }
+        for (const uin::Etudiant& etudiant : promotion.etudiants()) {
+            afficherReleve(etudiant);
+        }
+        afficherClassement(promotion);
     } catch (const std::exception& erreur) {
         std::println(stderr, "Erreur : {}", erreur.what());
         return EXIT_FAILURE;
