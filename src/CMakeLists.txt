@@ -12,6 +12,7 @@ add_library(uincampus_core
     note.cpp
     ue.cpp
     etudiant.cpp
+    matricule.cpp
     promotion.cpp
     carte_campus.cpp
 )

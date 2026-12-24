@@ -11,6 +11,13 @@ namespace uin {
 
 class Promotion {
   public:
+    static constexpr std::size_t effectifMax = 200;
+
+    struct LigneClassement {
+        int rang;
+        const Etudiant* etudiant;
+    };
+
     explicit Promotion(std::string nom);
 
     [[nodiscard]] const std::string& nom() const { return nom_; }
@@ -22,7 +29,8 @@ class Promotion {
     // Les pointeurs sont invalidés par une inscription ou un retrait.
     [[nodiscard]] const Etudiant* chercher(std::string_view matricule) const;
     [[nodiscard]] Etudiant retirer(std::string_view matricule);
-    [[nodiscard]] std::vector<const Etudiant*> classement() const;
+    // Les pointeurs sont invalidés par une inscription ou un retrait.
+    [[nodiscard]] std::vector<LigneClassement> classement() const;
 
   private:
     std::string nom_;

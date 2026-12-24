@@ -19,3 +19,9 @@ target_link_libraries(uin-campus-tp8 PRIVATE uincampus_options)
 
 add_executable(uin-campus-tp9 tp9_copie_deplacement.cpp)
 target_link_libraries(uin-campus-tp9 PRIVATE uin::core uincampus_options)
+
+add_executable(uin-campus-tp10 tp10_planning.cpp ../tp10/examen.cpp)
+target_link_libraries(uin-campus-tp10 PRIVATE uincampus_options)
+
+add_executable(uin-campus-tp10-verifications tp10_verifications.cpp ../tp10/examen.cpp)
+target_link_libraries(uin-campus-tp10-verifications PRIVATE uin::core uincampus_options)

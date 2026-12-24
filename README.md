@@ -1,6 +1,6 @@
 # UIN-Campus
 
-Projet C++23 du cours de programmation orientée objet. Il contient le fil rouge UIN-Campus et les TP 3 à 9 : statistiques, carnet de notes, tableau dynamique, modularité, carte de campus, cycle de vie, copie et déplacement.
+Projet C++23 du cours de programmation orientée objet. Il contient le fil rouge UIN-Campus et les TP 3 à 10 : statistiques, carnet de notes, tableau dynamique, modularité, carte de campus, cycle de vie, copie et déplacement, planning des examens.
 
 ## Prérequis
 
@@ -25,6 +25,8 @@ cmake --build --preset debug
 ./build/debug/app/uin-campus-tp7
 ./build/debug/app/uin-campus-tp8
 ./build/debug/app/uin-campus-tp9
+./build/debug/app/uin-campus-tp10
+./build/debug/app/uin-campus-tp10-verifications
 ./build/debug/app/uin-campus --version
 ./build/debug/app/uin-campus --aide
 ```
@@ -47,6 +49,12 @@ Les durées dépendent de la machine et du compilateur. La variante avec `noexce
 Dans `tp9/`, `tableau_notes.hpp` sépare les affectations par copie et par déplacement. `tableau_notes_swap.hpp` utilise un seul opérateur par valeur et un échange. Les fichiers comptent respectivement 70 et 58 lignes après formatage. La seconde version centralise la libération dans le destructeur du paramètre échangé.
 
 Sur une exécution avec GCC et la bibliothèque standard de cette machine, le `Traceur` avec `noexcept` a produit 0 copie et 6 déplacements pour `push_back` sans réserve. Sans `noexcept`, il a produit 3 copies et 3 déplacements. Avec `emplace_back` et réserve, les deux variantes ont produit 0 copie et 0 déplacement. La stratégie de capacité dépend de la bibliothèque standard.
+
+## TP10 et fil rouge
+
+Le programme `uin-campus-tp10` planifie des examens, refuse les créneaux invalides et détecte les conflits de salle. Le compteur augmente dans `Examen::planifier` après validation. Une copie ne crée donc pas une nouvelle planification. L’ami caché `seChevauchent` pourrait utiliser les accesseurs publics. Son accès privé sert ici à illustrer l’amitié. Le compteur partagé dépend des appels précédents et nécessiterait une synchronisation en cas d’accès concurrents.
+
+Le programme principal propose une attribution automatique du matricule lorsque la saisie est vide. Un matricule manuel doit suivre le format `UIN-AAAA-NNN`, avec un numéro de 001 à 999. Un doublon est signalé à l’inscription. Le classement attribue le même rang aux moyennes égales au centième, puis saute le rang suivant selon la convention 1, 2, 2, 4.
 
 ## Formatage et analyse
 

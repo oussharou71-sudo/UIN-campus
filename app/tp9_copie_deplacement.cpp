@@ -92,25 +92,30 @@ void verifierPromotion()
     uin::Promotion promotion{"B2"};
     for (const auto& [matricule, note] :
          std::vector<std::pair<std::string, double>>{{"A", 12}, {"B", 16}, {"C", 12}}) {
-        uin::Etudiant etudiant{{.matricule = matricule, .nom = "Nom", .prenom = matricule}};
+        const std::string numero = matricule == "A" ? "001" : matricule == "B" ? "002" : "003";
+        uin::Etudiant etudiant{
+            {.matricule = uin::Matricule{"UIN-2026-" + numero}, .nom = "Nom", .prenom = matricule}};
         etudiant.enregistrerResultat(maths, uin::Note{note});
         promotion.inscrire(std::move(etudiant));
     }
     const auto classement = promotion.classement();
-    verifier(classement.size() == 3 && classement[0]->matricule() == "B" &&
-             classement[1]->matricule() == "A" && classement[2]->matricule() == "C");
+    verifier(classement.size() == 3 && classement[0].etudiant->matricule() == "UIN-2026-002" &&
+             classement[1].etudiant->matricule() == "UIN-2026-001" &&
+             classement[2].etudiant->matricule() == "UIN-2026-003" && classement[0].rang == 1 &&
+             classement[1].rang == 2 && classement[2].rang == 2);
     bool doublonRefuse{false};
     try {
-        promotion.inscrire(uin::Etudiant{{.matricule = "A", .nom = "Nom", .prenom = "A"}});
+        promotion.inscrire(uin::Etudiant{
+            {.matricule = uin::Matricule{"UIN-2026-001"}, .nom = "Nom", .prenom = "A"}});
     } catch (const std::invalid_argument&) {
         doublonRefuse = true;
     }
     verifier(doublonRefuse && promotion.effectif() == 3);
-    const uin::Etudiant retire = promotion.retirer("B");
-    verifier(retire.matricule() == "B" && !promotion.estInscrit("B"));
+    const uin::Etudiant retire = promotion.retirer("UIN-2026-002");
+    verifier(retire.matricule() == "UIN-2026-002" && !promotion.estInscrit("UIN-2026-002"));
     bool absentRefuse{false};
     try {
-        static_cast<void>(promotion.retirer("B"));
+        static_cast<void>(promotion.retirer("UIN-2026-002"));
     } catch (const std::out_of_range&) {
         absentRefuse = true;
     }
