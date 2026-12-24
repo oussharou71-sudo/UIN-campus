@@ -27,7 +27,7 @@ class Etudiant {
     explicit Etudiant(Identite identite);
     Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats);
 
-    [[nodiscard]] const std::string& matricule() const { return identite_.matricule.texte(); }
+    [[nodiscard]] const Matricule& matricule() const { return identite_.matricule; }
     [[nodiscard]] const std::string& nom() const { return identite_.nom; }
     [[nodiscard]] const std::string& prenom() const { return identite_.prenom; }
     [[nodiscard]] std::string nomComplet() const;
@@ -40,6 +40,8 @@ class Etudiant {
     [[nodiscard]] int creditsObtenus() const;
     [[nodiscard]] int creditsInscrits() const;
     [[nodiscard]] Mention mention() const;
+    // Précondition : au moins un résultat. Le premier maximum est conservé.
+    [[nodiscard]] const ResultatUE& meilleurResultat() const;
 
   private:
     Identite identite_;

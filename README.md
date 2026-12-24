@@ -1,6 +1,6 @@
 # UIN-Campus
 
-Projet C++23 du cours de programmation orientée objet. Il contient le fil rouge UIN-Campus et les TP 3 à 10 : statistiques, carnet de notes, tableau dynamique, modularité, carte de campus, cycle de vie, copie et déplacement, planning des examens.
+Projet C++23 du cours de programmation orientée objet. Il contient le fil rouge UIN-Campus et les TP 3 à 11, jusqu’à la surcharge des opérateurs.
 
 ## Prérequis
 
@@ -27,6 +27,7 @@ cmake --build --preset debug
 ./build/debug/app/uin-campus-tp9
 ./build/debug/app/uin-campus-tp10
 ./build/debug/app/uin-campus-tp10-verifications
+./build/debug/app/uin-campus-tp11
 ./build/debug/app/uin-campus --version
 ./build/debug/app/uin-campus --aide
 ```
@@ -55,6 +56,12 @@ Sur une exécution avec GCC et la bibliothèque standard de cette machine, le `T
 Le programme `uin-campus-tp10` planifie des examens, refuse les créneaux invalides et détecte les conflits de salle. Le compteur augmente dans `Examen::planifier` après validation. Une copie ne crée donc pas une nouvelle planification. L’ami caché `seChevauchent` pourrait utiliser les accesseurs publics. Son accès privé sert ici à illustrer l’amitié. Le compteur partagé dépend des appels précédents et nécessiterait une synchronisation en cas d’accès concurrents.
 
 Le programme principal propose une attribution automatique du matricule lorsque la saisie est vide. Un matricule manuel doit suivre le format `UIN-AAAA-NNN`, avec un numéro de 001 à 999. Un doublon est signalé à l’inscription. Le classement attribue le même rang aux moyennes égales au centième, puis saute le rang suivant selon la convention 1, 2, 2, 4.
+
+## TP11 et fil rouge
+
+Le programme `uin-campus-tp11` vérifie les opérations sur les matrices, affiche les moyennes pondérées de quatre étudiants et vérifie les comparaisons, les formateurs et les littéraux de notes. La matrice est stockée dans un vecteur aplati. Les dimensions incompatibles déclenchent une exception.
+
+Les relevés affichent désormais le meilleur résultat. Les types `Note` et `Matricule` se comparent et s’affichent directement avec les flux et `std::format`. `Mention` dispose aussi d’un formateur. Les littéraux `14.5_note` et `16_note` sont disponibles après `using namespace uin::litteraux;`.
 
 ## Formatage et analyse
 
